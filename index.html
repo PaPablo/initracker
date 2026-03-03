@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Initiative Tracker</title>
+    <meta name="description" content="PWA para llevar la iniciativa en combates de RPG">
+    <meta name="theme-color" content="#0d0e15">
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.svg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ambient-glow"></div>
+    <main class="app-container">
+        <header>
+            <div class="header-top">
+                <h1>Tiren <span>Iniciativa!</span></h1>
+                <button id="theme-toggle-btn" class="theme-toggle" aria-label="Cambiar Tema" title="Cambiar Tema">📝</button>
+            </div>
+        </header>
+
+
+
+        <section class="combat-controls-glass">
+            <div id="setup-controls" class="control-group">
+                <button id="start-combat-btn" class="btn-glow full-width">
+                    <span>Iniciar Combate</span>
+                </button>
+            </div>
+            
+            <div id="active-combat-controls" class="control-group hidden">
+                <div class="round-counter">
+                    <span class="round-label">Ronda</span>
+                    <span id="round-number" class="round-value">1</span>
+                </div>
+                <div class="combat-actions">
+                    <button id="next-turn-btn" class="btn-glow">
+                        <span>Siguiente Turno ➔</span>
+                    </button>
+                    <button id="end-combat-btn" class="btn-text danger">Finalizar Combate</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="initiative-list-container">
+            <div class="list-header">
+                <h2>Orden</h2>
+                <button id="clear-combat-btn" class="btn-text">Borrar Todo</button>
+            </div>
+            <ul id="initiative-list" class="initiative-list">
+                <!-- Reactively Populated -->
+            </ul>
+        </section>
+
+        <section id="add-combatant-section" class="add-combatant-glass">
+            <form id="add-combatant-form">
+                <div class="input-group">
+                    <label for="combatant-name">Nombre</label>
+                    <input type="text" id="combatant-name" placeholder="Ej. Goblin 1" required autocomplete="off">
+                </div>
+                
+                <div id="initiative-container" class="input-group">
+                    <label for="combatant-initiative">Iniciativa</label>
+                    <input type="number" id="combatant-initiative" placeholder="20" required autocomplete="off">
+                </div>
+                
+                <div id="duration-container" class="input-group hidden">
+                    <label for="combatant-duration">Duración (Rondas)</label>
+                    <input type="number" id="combatant-duration" placeholder="Ej. 10" min="1" autocomplete="off">
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
+                    <button type="button" id="toggle-initiative-btn" class="btn-text hidden">
+                        + Iniciativa
+                    </button>
+                    <button type="button" id="toggle-duration-btn" class="btn-text">
+                        + Duración
+                    </button>
+                </div>
+
+                <button type="submit" class="btn-glow">
+                    <span>Añadir</span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Round Announcement Overlay -->
+    <div id="round-announcement" class="round-overlay hidden">
+        <div class="round-card">
+            <h3>Ronda</h3>
+            <div id="overlay-round-number" class="overlay-number">1</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
